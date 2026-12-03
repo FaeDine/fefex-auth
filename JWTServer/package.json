@@ -1,0 +1,18 @@
+{
+  "name": "jwtserver",
+  "version": "1.0.0",
+  "description": "Product REST API with JWT login for FEF Exercise #10 (data is kept in data/*.json, no database needed)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "reset": "node -e \"const fs=require('fs');fs.copyFileSync('data/products.seed.json','data/products.json');fs.rmSync('data/users.json',{force:true});console.log('products.json reset, users.json removed')\""
+  },
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

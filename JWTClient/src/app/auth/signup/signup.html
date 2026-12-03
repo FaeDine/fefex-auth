@@ -1,0 +1,32 @@
+<h2 class="text-center">Sign up</h2>
+
+<form #form="ngForm" (ngSubmit)="onFormSubmit(form)" class="mx-auto" style="max-width: 400px">
+    <div class="form-group">
+        <label for="username">Username</label>
+        @if ((userCtrl.hasError('required') || userCtrl.hasError('minlength')) && form.submitted) {
+            <i [title]="userCtrl.hasError('required') ? 'Username is required' : 'Minimum length for username is 3'"
+                class="fas fa-exclamation-circle err"></i>
+        }
+        <input id="username" name="username" type="text" class="form-control" placeholder="Username"
+            required minlength="3" [(ngModel)]="username" #userCtrl="ngModel">
+    </div>
+    <div class="form-group">
+        <label for="password">Password</label>
+        @if ((passCtrl.hasError('required') || passCtrl.hasError('minlength')) && form.submitted) {
+            <i [title]="passCtrl.hasError('required') ? 'Password is required' : 'Minimum length for password is 6'"
+                class="fas fa-exclamation-circle err"></i>
+        }
+        <input id="password" name="password" type="password" class="form-control" placeholder="Password"
+            required minlength="6" [(ngModel)]="password" #passCtrl="ngModel">
+    </div>
+    <button class="btn btn-primary">Sign up</button>
+    @if (signingUp) {
+        <i class="fas fa-cog fa-spin ml-2"></i>
+    }
+</form>
+
+@if (successMessage) {
+    <div class="alert alert-success mt-3">
+        {{successMessage}} <a routerLink="/login">Log in</a>
+    </div>
+}

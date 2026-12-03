@@ -1,0 +1,7 @@
+[
+  { "id": "1", "name": "Mouse", "shortDescription": "Logitech mouse", "longDescription": "Logitech mouse MX Master 3", "price": 123.99, "salePrice": 99.99, "onSale": false, "qty": 10 },
+  { "id": "2", "name": "Keyboard", "shortDescription": "Logitech keyboard", "longDescription": "Logitech keyboard G513", "price": 129.99, "salePrice": 109.99, "onSale": true, "qty": 25 },
+  { "id": "3", "name": "Monitor", "shortDescription": "27 inch 4K monitor", "longDescription": "27 inch 4K IPS monitor with USB-C", "price": 449.0, "salePrice": 0, "onSale": false, "qty": 8 },
+  { "id": "4", "name": "Headset", "shortDescription": "Wireless headset", "longDescription": "Wireless over-ear headset with microphone", "price": 99.5, "salePrice": 79.5, "onSale": true, "qty": 14 },
+  { "id": "5", "name": "Webcam", "shortDescription": "1080p webcam", "longDescription": "1080p webcam with a privacy shutter", "price": 69.99, "salePrice": 0, "onSale": false, "qty": 20 }
+]

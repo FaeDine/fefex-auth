@@ -1,0 +1,42 @@
+@token=PASTE-THE-TOKEN-FROM-LOGIN-HERE
+
+### Anyone can read products
+GET http://localhost:4300/api/products
+
+### Create with NO token (200 until the routes are protected, then 403)
+POST http://localhost:4300/api/products
+Content-Type: application/json
+
+{
+    "name": "Graphics Card",
+    "shortDescription": "NVidia Geforce RTX 3080",
+    "longDescription": "NVidia Geforce RTX 3080 10GB",
+    "price": 699.99,
+    "qty": 5
+}
+
+### Create WITH a token (always 200)
+POST http://localhost:4300/api/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "Dock",
+    "shortDescription": "USB-C dock",
+    "longDescription": "USB-C dock with HDMI and ethernet",
+    "price": 189.99,
+    "qty": 3
+}
+
+### Change a product
+PATCH http://localhost:4300/api/products/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "qty": 12
+}
+
+### Delete a product
+DELETE http://localhost:4300/api/products/6
+Authorization: Bearer {{token}}

@@ -1,0 +1,24 @@
+<h2 class="text-center">Login</h2>
+
+<form #form="ngForm" (ngSubmit)="onFormSubmit(form)" class="mx-auto" style="max-width: 400px">
+    <div class="form-group">
+        <label for="username">Username</label>
+        @if (userCtrl.invalid && form.submitted) {
+            <i title="Username is required" class="fas fa-exclamation-circle err"></i>
+        }
+        <input id="username" name="username" type="text" class="form-control" placeholder="Username"
+            required [(ngModel)]="username" #userCtrl="ngModel">
+    </div>
+    <div class="form-group">
+        <label for="password">Password</label>
+        @if (passCtrl.invalid && form.submitted) {
+            <i title="Password is required" class="fas fa-exclamation-circle err"></i>
+        }
+        <input id="password" name="password" type="password" class="form-control" placeholder="Password"
+            required [(ngModel)]="password" #passCtrl="ngModel">
+    </div>
+    <button class="btn btn-primary">Log in</button>
+    @if (loggingIn) {
+        <i class="fas fa-cog fa-spin ml-2"></i>
+    }
+</form>
